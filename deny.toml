@@ -25,9 +25,11 @@ allow = [
     "windows-interface",
     "windows-link",
     "windows-numerics",
+    "windows-reference",
     "windows-result",
     "windows-strings",
     "windows-threading",
+    "windows-time",
 ]
 
 [sources]

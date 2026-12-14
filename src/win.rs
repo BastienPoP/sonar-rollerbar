@@ -239,7 +239,7 @@ fn string_property(store: &IPropertyStore, key: &PROPERTYKEY) -> Result<String> 
     // conversion to a BSTR that owns its memory.
     unsafe {
         let mut value = store.GetValue(key)?;
-        let text = PropVariantToBSTR(&value).map(|text| text.to_string());
+        let text = PropVariantToBSTR(&value).map(|text| text.display().to_string());
         let _ = PropVariantClear(&mut value);
         text
     }
@@ -250,7 +250,7 @@ fn endpoint_id(device: &IMMDevice) -> Result<String> {
     // once.
     unsafe {
         let id = device.GetId()?;
-        let text = id.to_hstring().to_string();
+        let text = id.to_hstring().to_string_lossy();
         CoTaskMemFree(Some(id.0 as *const c_void));
         Ok(text)
     }
