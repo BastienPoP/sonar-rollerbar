@@ -22,7 +22,7 @@ dependencies = [
 
 [[package]]
 name = "sonar-rollerbar"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "windows",
 ]
